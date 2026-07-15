@@ -57,7 +57,7 @@ function App() {
 
   const fetchEmployees = async () => {
     try {
-      const response = await axios.get('http://127.0.0.1:8000/api/employees');
+      const response = await axios.get('https://unified-hr-backend.onrender.com/api/employees');
       setEmployees(response.data);
     } catch (error) { console.error('Error fetching employees:', error); }
   };
@@ -65,8 +65,8 @@ function App() {
   const fetchAudit = async () => {
     try {
       const [auditRes, flagsRes] = await Promise.all([
-        axios.get('http://127.0.0.1:8000/api/audit'),
-        axios.get('http://127.0.0.1:8000/api/security-flags')
+        axios.get('https://unified-hr-backend.onrender.com/api/audit'),
+        axios.get('https://unified-hr-backend.onrender.com/api/security-flags')
       ]);
       setAuditLogs(auditRes.data);
       setSecurityFlags(flagsRes.data.flags);
@@ -80,7 +80,7 @@ function App() {
   const handleHire = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await axios.post('http://127.0.0.1:8000/api/employees', {
+      await axios.post('https://unified-hr-backend.onrender.com/api/employees', {
         first_name: firstName, last_name: lastName, email: email, role_template: role
       });
       setFirstName(''); setLastName(''); setEmail(''); setShowForm(false);
@@ -92,7 +92,7 @@ function App() {
 
   const handleOffboard = async (id: string) => {
     try {
-      await axios.post(`http://127.0.0.1:8000/api/employees/${id}/offboard`);
+      await axios.post(`https://unified-hr-backend.onrender.com/api/employees/${id}/offboard`);
       fetchEmployees();
       setTimeout(() => fetchEmployees(), 2000);
       setTimeout(() => fetchEmployees(), 5000);
